@@ -483,10 +483,31 @@ function HomeContent() {
         />
 
         {graphData.nodes.length === 0 && !loading && (
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className="text-center">
-              <p className="text-slate-500 text-lg font-light">Search for a person or company to begin</p>
-              <p className="text-slate-600 text-sm mt-1">Try &quot;John Dimm&quot; or &quot;Websense&quot;</p>
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="text-center max-w-xl">
+              <p className="text-slate-500 text-lg font-light mb-6">Search for a person or company to begin</p>
+              <div className="flex flex-wrap justify-center gap-2">
+                {[
+                  { names: 'Elon Musk, Sam Altman', type: 'person' as const },
+                  { names: 'Dario Amodei, Ilya Sutskever', type: 'person' as const },
+                  { names: 'Guido van Rossum, Brendan Eich', type: 'person' as const },
+                  { names: 'Marissa Mayer, Sheryl Sandberg', type: 'person' as const },
+                  { names: 'Vitalik Buterin, Brian Armstrong', type: 'person' as const },
+                ].map(({ names, type }) => (
+                  <button
+                    key={names}
+                    onClick={async () => {
+                      const parts = names.split(',').map(s => s.trim());
+                      for (const name of parts) {
+                        await handleSearch(name, type);
+                      }
+                    }}
+                    className="rounded-full px-4 py-2 text-sm font-medium transition-all hover:scale-105 border border-amber-700/40 bg-amber-500/10 text-amber-400 hover:bg-amber-500/20"
+                  >
+                    {names}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         )}

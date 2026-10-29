@@ -35,7 +35,7 @@ Return a JSON object with this exact structure:
   ]
 }
 
-Include ALL companies and positions found for "${name}" in the search results, from most recent to oldest. Use null for unknown years. Only include projects, coworkers, reports_to if explicitly mentioned. If a person held multiple positions at the same company, include each position as a separate entry. Return ONLY the JSON object, no other text.`;
+Include ALL companies and positions found for "${name}" in the search results, from most recent to oldest. Aim for at least 8-10 companies if the person has a long career — include every company mentioned, even briefly. For well-known public figures, you may supplement search results with your own knowledge of their career history to ensure completeness. Use null for unknown years. Only include projects, coworkers, reports_to if explicitly mentioned. If a person held multiple positions at the same company, include each position as a separate entry. Return ONLY the JSON object, no other text.`;
 }
 
 export function companyPrompt(name: string, searchContext: string, excludeNames?: string[], referringPerson?: string): string {
