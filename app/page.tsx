@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useEffect, useRef, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Share2, Check, BookOpen, Loader2, Search, Brain, ImageIcon, Home as HomeIcon, Info } from 'lucide-react';
+import { Share2, Check, BookOpen, Loader2, Search, Brain, ImageIcon, Info } from 'lucide-react';
 import Link from 'next/link';
 import Graph, { GraphNode, GraphLink } from '@/components/Graph';
 import SearchBar from '@/components/SearchBar';
